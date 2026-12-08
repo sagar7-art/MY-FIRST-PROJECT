@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Home | Student Feedback System{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">WELCOME</p>
+    <h1>Student Feedback Management System</h1>
+    <p class="lead">A simple platform to collect, review and manage student feedback.</p>
+    <div class="actions">
+      <a class="btn" href="{{ url_for('submit_feedback') }}">Submit Feedback</a>
+      <a class="btn btn-outline" href="{{ url_for('register_student') }}">Student Registration</a>
+    </div>
+  </div>
+</section>
+<section class="stats">
+  <div class="stat-card"><span>Total Students</span><strong>{{ student_count }}</strong></div>
+  <div class="stat-card"><span>Feedback Received</span><strong>{{ feedback_count }}</strong></div>
+</section>
+<div class="two-column">
+  <section class="panel">
+    <div class="section-heading"><h2>Recent Feedback</h2></div>
+    {% if recent %}
+      {% for item in recent %}
+        <article class="feedback-item">
+          <div class="item-top"><strong>{{ item.student_name }}</strong><span class="tag">{{ item.course }}</span></div>
+          <p>{{ item.feedback }}</p>
+        </article>
+      {% endfor %}
+    {% else %}
+      <p class="muted">No feedback has been submitted yet.</p>
+    {% endif %}
+  </section>
+  <section class="panel">
+    <h2>Feedback by Course</h2>
+    {% if course_rows %}
+      {% for row in course_rows %}
+        <div class="bar-row">
+          <div class="bar-label"><span>{{ row.course }}</span><strong>{{ row.total }}</strong></div>
+          <div class="bar-track"><div class="bar-fill" style="width: {{ (row.total / max_total * 100) if max_total else 0 }}%"></div></div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="muted">Course statistics will appear after feedback is received.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

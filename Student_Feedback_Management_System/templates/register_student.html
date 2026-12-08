@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Student Registration{% endblock %}
+{% block content %}
+<section class="form-card">
+  <p class="eyebrow">STUDENT</p>
+  <h1>Student Registration</h1>
+  <p class="muted">Enter your details to register.</p>
+  <form method="post" action="{{ url_for('register_student') }}">
+    <label for="student_name">Student Name</label>
+    <input id="student_name" name="student_name" type="text" placeholder="Enter your full name" required>
+    <label for="course">Course / Department</label>
+    <input id="course" name="course" type="text" placeholder="Example: CSE, CSM, ECE" required>
+    <button class="btn full-width" type="submit">Register Student</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Admin Login{% endblock %}
+{% block content %}
+<section class="form-card narrow">
+  <p class="eyebrow">ADMINISTRATOR</p>
+  <h1>Admin Login</h1>
+  <p class="muted">Sign in to manage student records and feedback.</p>
+  <form method="post" action="{{ url_for('admin_login') }}">
+    <label for="username">Username</label>
+    <input id="username" name="username" type="text" autocomplete="username" required>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button class="btn full-width" type="submit">Sign In</button>
+  </form>
+  <p class="small muted">Administrator access only.</p>
+</section>
+{% endblock %}

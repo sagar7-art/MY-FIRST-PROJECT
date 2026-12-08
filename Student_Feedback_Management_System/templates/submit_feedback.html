@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Submit Feedback{% endblock %}
+{% block content %}
+<section class="form-card">
+  <p class="eyebrow">YOUR VOICE MATTERS</p>
+  <h1>Submit Feedback</h1>
+  <p class="muted">Share your feedback to help improve the learning experience.</p>
+  <form method="post" action="{{ url_for('submit_feedback') }}">
+    <label for="student_name">Student Name</label>
+    <input id="student_name" name="student_name" type="text" placeholder="Enter your name" required>
+    <label for="course">Course / Department</label>
+    <input id="course" name="course" type="text" placeholder="Enter your course" required>
+    <label for="feedback">Your Feedback</label>
+    <textarea id="feedback" name="feedback" rows="5" placeholder="Write your feedback here..." required></textarea>
+    <button class="btn full-width" type="submit">Submit Feedback</button>
+  </form>
+</section>
+{% endblock %}

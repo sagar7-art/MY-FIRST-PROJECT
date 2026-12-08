@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Edit Feedback{% endblock %}
+{% block content %}
+<section class="form-card">
+  <p class="eyebrow">ADMINISTRATION</p>
+  <h1>Edit Feedback</h1>
+  <form method="post" action="{{ url_for('edit_feedback', feedback_id=item.id) }}">
+    <label for="student_name">Student Name</label>
+    <input id="student_name" name="student_name" type="text" value="{{ item.student_name }}" required>
+    <label for="course">Course / Department</label>
+    <input id="course" name="course" type="text" value="{{ item.course }}" required>
+    <label for="feedback">Feedback</label>
+    <textarea id="feedback" name="feedback" rows="6" required>{{ item.feedback }}</textarea>
+    <div class="actions">
+      <button class="btn" type="submit">Save Changes</button>
+      <a class="btn btn-light" href="{{ url_for('admin_dashboard') }}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}
